@@ -5,7 +5,7 @@ metadata:
   namespace: traefik
 spec:
   dnsNames:
-    - '*.localhost'
+    - '*.local'
   issuerRef:
     group: cert-manager.io
     kind: ClusterIssuer
