@@ -6,6 +6,8 @@ metadata:
   name: postgis
   namespace: postgis
 spec:
+  replicas: 1
+  serviceName: postgis-service
   selector:
     matchLabels:
       app: postgis
@@ -16,6 +18,8 @@ spec:
     spec:
       containers:
       - env:
+        - name: PGDATA
+          value: /var/lib/postgresql/pgdata
         - name: POSTGRES_PASSWORD
           valueFrom:
             secretKeyRef:
@@ -23,7 +27,7 @@ spec:
               key: postgis-password
         - name: POSTGRES_INITDB_ARGS
           value: "--set ssl=on --set ssl_cert_file=/etc/postgresql/ssl/tls.crt --set ssl_key_file=/etc/postgresql/ssl/tls.key --set ssl_ca_file=/etc/postgresql/ssl/ca.crt"
-        image: postgis/postgis:17-master
+        image: postgis/postgis:18-master
         imagePullPolicy: Always
         name: postgis-app
         ports:
@@ -33,8 +37,8 @@ spec:
         - mountPath: /etc/postgresql/ssl
           name: postgis-ssl
           readOnly: false
-        - mountPath: /var/lib/postgresql/data
-          subPath: data
+        - mountPath: /var/lib/postgresql/pgdata
+          subPath: 18/data
           name: postgis-volume
           readOnly: false
       restartPolicy: Always
