@@ -35,6 +35,7 @@ spec:
   selector:
     matchLabels:
       app: docker-registry
+  serviceName: docker-registry-service
   template:
     metadata:
       labels:
