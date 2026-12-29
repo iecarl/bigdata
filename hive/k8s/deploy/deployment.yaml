@@ -10,6 +10,7 @@ spec:
   selector:
     matchLabels:
       app: metastore
+  serviceName: metastore
   template:
     metadata:
       labels:
@@ -24,7 +25,7 @@ spec:
             name: core-configmap
         - configMapRef:
             name: metastore-configmap
-        image: localhost:5000/hive:4.1.0
+        image: docker-registry.local:5000/hive:4.1.0
         imagePullPolicy: Always
         name: metastore
         ports:
@@ -46,6 +47,7 @@ spec:
   selector:
     matchLabels:
       app: hiveserver2
+  serviceName: hiveserver2
   template:
     metadata:
       labels:
@@ -60,7 +62,7 @@ spec:
             name: core-configmap
         - configMapRef:
             name: hiveserver2-configmap
-        image: localhost:5000/hive:4.1.0
+        image: docker-registry.local:5000/hive:4.1.0
         imagePullPolicy: Always
         name: hiveserver2
         ports:

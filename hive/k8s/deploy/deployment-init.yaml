@@ -10,6 +10,7 @@ spec:
   selector:
     matchLabels:
       app: init
+  serviceName: init
   template:
     metadata:
       labels:
@@ -31,6 +32,6 @@ spec:
         - configMapRef:
             name: core-configmap
             namespace: hive
-        image: localhost:5000/hive:3.1.3
+        image: docker-registry.local:5000/hive:3.1.3
         imagePullPolicy: Always
         name: init

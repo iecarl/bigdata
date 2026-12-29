@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: mysql-ssl-config
+  name: mysql-config
   namespace: mysql
 data:
   ssl.cnf: |
@@ -23,6 +23,7 @@ spec:
   selector:
     matchLabels:
       app: mysql
+  serviceName: mysql-service
   template:
     metadata:
       labels:
@@ -43,7 +44,7 @@ spec:
           protocol: TCP
         volumeMounts:
         - mountPath: /etc/mysql/conf.d
-          name: mysql-ssl-config
+          name: mysql-config
           readOnly: true
         - mountPath: /etc/mysql/ssl
           name: mysql-ssl
@@ -58,11 +59,11 @@ spec:
         runAsGroup: 999
         fsGroup: 999
       volumes:
-      - name: mysql-ssl-config
+      - name: mysql-config
         projected:
           sources:
           - configMap:
-              name: mysql-ssl-config
+              name: mysql-config
       - name: mysql-ssl
         projected:
           sources:

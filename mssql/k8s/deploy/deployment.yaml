@@ -22,6 +22,7 @@ spec:
   selector:
     matchLabels:
       app: mssql
+  serviceName: mssql-service
   template:
     metadata:
       labels:

@@ -10,6 +10,7 @@ spec:
   selector:
     matchLabels:
       app: client
+  serviceName: client
   template:
     metadata:
       labels:
@@ -18,10 +19,10 @@ spec:
       containers:
       - env:
         - name: DB_DRIVER
-          value: postgres
+          value: mysql
         envFrom:
         - configMapRef:
             name: core-configmap
-        image: localhost:5000/hive:4.1.0
+        image: docker-registry.local:5000/hive:4.1.0
         imagePullPolicy: Always
         name: client

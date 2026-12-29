@@ -10,6 +10,7 @@ spec:
   selector:
     matchLabels:
       app: upgradeschema
+  serviceName: upgradeschema
   template:
     metadata:
       labels:
@@ -20,10 +21,10 @@ spec:
         - name: SERVICE_NAME
           value: upgradeschema
         - name: DB_DRIVER
-          value: postgres
+          value: mysql
         envFrom:
         - configMapRef:
             name: core-configmap
-        image: localhost:5000/hive:4.1.0
+        image: docker-registry.local:5000/hive:4.1.0
         imagePullPolicy: Always
         name: upgradeschema

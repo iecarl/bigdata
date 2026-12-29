@@ -10,6 +10,7 @@ spec:
   selector:
     matchLabels:
       app: redis
+  serviceName: redis-service
   template:
     metadata:
       labels:
